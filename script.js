@@ -204,6 +204,8 @@
   document.querySelectorAll('[data-year]').forEach(node => { node.textContent = new Date().getFullYear(); });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker
+      .register('./service-worker.js?v=4', { updateViaCache: 'none' })
+      .catch(() => {}));
   }
 })();

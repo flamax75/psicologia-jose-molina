@@ -35,7 +35,7 @@ p{margin:0 0 1.3rem}
 .brand-name{font-size:.75rem;line-height:1.18;letter-spacing:.12em;text-transform:uppercase;max-width:8rem}
 .menu-toggle{position:relative;z-index:82;display:grid;grid-template-columns:auto 2.8rem;align-items:center;gap:.7rem;border:0;background:none;color:inherit;padding:.45rem 0;cursor:pointer}
 .menu-toggle__text{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.menu-toggle__icon{height:2.8rem;border:1px solid currentColor;border-radius:50%;display:grid;place-content:center;gap:5px;transition:background .3s,color .3s,transform .3s}
+.menu-toggle__icon{width:2.8rem;height:2.8rem;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;display:grid;place-content:center;gap:5px;transition:background .3s,color .3s,transform .3s}
 .menu-toggle__icon i{display:block;width:1rem;height:1px;background:currentColor;transition:transform .45s var(--ease),width .3s}
 .menu-toggle:hover .menu-toggle__icon{background:var(--cream);color:var(--ink);transform:rotate(8deg)}
 .menu-toggle[aria-expanded="true"] .menu-toggle__icon i:first-child{transform:translateY(3px) rotate(45deg)}

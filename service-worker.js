@@ -1,8 +1,8 @@
-const CACHE = 'jose-molina-v3';
+const CACHE = 'jose-molina-v4';
 const ASSETS = [
   './', './index.html', './sobre-mi.html', './especialidades.html',
   './enfoque.html', './trayectoria.html', './contacto.html',
-  './styles.css', './script.js', './manifest.webmanifest',
+  './styles.css?v=4', './script.js?v=4', './manifest.webmanifest',
   './assets/brand/logo-symbol-color-160.webp',
   './assets/icons/favicon-64.png', './assets/icons/icon-192.png', './assets/icons/icon-512.png',
   './assets/fonts/serif-regular.otf', './assets/fonts/serif-italic.otf',
@@ -10,8 +10,9 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', event => {
@@ -22,6 +23,18 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   if (event.request.destination === 'video' || new URL(event.request.url).pathname.endsWith('.mp4')) return;
+
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).then(response => {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        return response;
+      }).catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html')))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
       const copy = response.clone();
