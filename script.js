@@ -79,6 +79,7 @@
   function startTitles() {
     if (titlesStarted) return;
     titlesStarted = true;
+    body.classList.add('intro-complete');
     requestAnimationFrame(() => assembledTitles.forEach(title => title.classList.add('is-assembled')));
   }
 

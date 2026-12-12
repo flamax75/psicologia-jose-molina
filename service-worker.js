@@ -1,10 +1,10 @@
-const CACHE = 'jose-molina-v2';
+const CACHE = 'jose-molina-v3';
 const ASSETS = [
   './', './index.html', './sobre-mi.html', './especialidades.html',
   './enfoque.html', './trayectoria.html', './contacto.html',
   './styles.css', './script.js', './manifest.webmanifest',
-  './assets/icons/logo-mark.svg', './assets/icons/favicon.svg',
-  './assets/images/consulta-hero.webp', './assets/images/equilibrio-editorial.webp',
+  './assets/brand/logo-symbol-color-160.webp',
+  './assets/icons/favicon-64.png', './assets/icons/icon-192.png', './assets/icons/icon-512.png',
   './assets/fonts/serif-regular.otf', './assets/fonts/serif-italic.otf',
   './assets/fonts/sans-regular.otf', './assets/fonts/sans-bold.otf'
 ];
