@@ -1,0 +1,13 @@
+{
+  "name": "José Molina · Psicología",
+  "short_name": "José Molina",
+  "description": "Consulta de psicología sanitaria en Logroño, La Rioja.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#082D40",
+  "theme_color": "#082D40",
+  "icons": [
+    { "src": "./assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
