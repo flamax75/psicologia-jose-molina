@@ -205,7 +205,7 @@
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker
-      .register('./service-worker.js?v=4', { updateViaCache: 'none' })
+      .register('./service-worker.js?v=5', { updateViaCache: 'none' })
       .catch(() => {}));
   }
 })();
