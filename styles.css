@@ -201,6 +201,25 @@ body.intro-active .site-header,body.intro-active main,body.intro-active .site-fo
 .footer-top{display:grid;gap:2.5rem;align-items:end}
 .footer-title{font:400 clamp(2rem,1.55rem + 2.2vw,3.6rem)/1.14 var(--serif);letter-spacing:-.025em;margin:0;max-width:12ch}
 .footer-meta{margin-top:4rem;padding-top:1.2rem;border-top:1px solid rgba(243,238,220,.2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,220,.6)}
+.install-access{border:0;background:none;color:inherit;padding:0;text-transform:uppercase;letter-spacing:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.25rem}
+.install-access:hover,.install-access:focus-visible{color:var(--cream)}
+
+/* PWA installation */
+.install-banner{position:fixed;z-index:90;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));width:min(42rem,calc(100vw - 2rem));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1rem 3rem 1rem 1rem;background:rgba(250,250,248,.98);color:var(--ink);border:1px solid rgba(8,45,64,.16);box-shadow:0 1.25rem 4rem rgba(2,11,20,.28);opacity:0;transform:translate(-50%,1rem);transition:opacity .3s ease,transform .4s var(--ease-out)}
+.install-banner.is-visible{opacity:1;transform:translate(-50%,0)}
+.install-banner__icon{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--ink);color:var(--cream);font-size:1.45rem}
+.install-banner__copy strong{font:400 1.25rem/1.2 var(--serif)}
+.install-banner__copy p{margin:.25rem 0 0;font-size:.8rem;line-height:1.45;color:rgba(8,45,64,.72)}
+.install-banner__actions{display:flex;flex-direction:column;align-items:stretch;gap:.35rem}
+.install-primary,.install-dialog__done{border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--cream);padding:.65rem 1rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.install-later{border:0;background:none;color:var(--petrol);padding:.35rem;font-size:.75rem;cursor:pointer}
+.install-banner__close,.install-dialog__close{position:absolute;right:.7rem;top:.55rem;width:2rem;height:2rem;border:0;background:none;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.install-dialog-backdrop{position:fixed;z-index:250;inset:0;display:grid;place-items:center;padding:1rem;background:rgba(2,11,20,.66);backdrop-filter:blur(4px)}
+.install-dialog{position:relative;width:min(32rem,100%);max-height:calc(100svh - 2rem);overflow:auto;padding:clamp(1.5rem,5vw,2.5rem);padding-bottom:max(clamp(1.5rem,5vw,2.5rem),env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);box-shadow:0 1.5rem 5rem rgba(0,0,0,.3)}
+.install-dialog h2{font:400 clamp(1.75rem,5vw,2.5rem)/1.15 var(--serif);margin:.8rem 2rem 1rem 0}
+.install-dialog>p:not(.eyebrow){color:rgba(8,45,64,.72)}
+.install-dialog ol{padding-left:1.4rem;margin:1.5rem 0 2rem}
+.install-dialog li{padding:.3rem 0 .3rem .35rem}
 
 @media (min-width:48rem){
   .brand-name{max-width:none}.home-hero__foot,.page-hero__meta{grid-template-columns:1fr auto}.scroll-cue{display:block}
@@ -221,6 +240,7 @@ body.intro-active .site-header,body.intro-active main,body.intro-active .site-fo
   .home-hero__foot{gap:1rem}.page-hero::after{width:65vw;height:65vw;right:-24vw;top:15%}
   .editorial-media{min-height:0}.contact-row{grid-template-columns:1fr}.contact-row>span:last-child{justify-self:start}
   .whatsapp-widget{right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom))}.whatsapp-toggle{width:3.1rem;height:3.1rem}
+  .install-banner{grid-template-columns:auto 1fr;gap:.75rem;padding:1rem 2.5rem 1rem 1rem}.install-banner__actions{grid-column:1/-1;flex-direction:row}.install-primary{flex:1}.install-later{min-width:6rem}.install-banner-visible .whatsapp-widget{bottom:calc(max(.8rem,env(safe-area-inset-bottom)) + 11rem)}
 }
 
 @media (max-width:22.5rem){
