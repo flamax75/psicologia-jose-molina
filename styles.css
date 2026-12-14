@@ -29,6 +29,7 @@ p{margin:0 0 1.3rem}
 
 /* shared shell */
 .site-header{position:fixed;z-index:80;left:0;top:0;width:100%;min-height:var(--header-height);display:flex;align-items:center;justify-content:space-between;padding:.9rem var(--pad);color:var(--header-color,var(--cream));mix-blend-mode:normal;transition:color .35s ease,background .35s ease}
+.site-header.is-scrolled{background:var(--ink);color:var(--cream);box-shadow:0 .35rem 1.4rem rgba(2,11,20,.14)}
 .menu-open .site-header{color:var(--cream)}
 .brand{display:flex;align-items:center;gap:.8rem;position:relative;z-index:82}
 .brand img{width:2.4rem;height:2.4rem;box-shadow:0 0 0 1px rgba(243,238,220,.25);border-radius:50%}
@@ -236,7 +237,7 @@ body.intro-active .site-header,body.intro-active main,body.intro-active .site-fo
   :root{--header-height:4.85rem}
   .site-header{padding:.75rem var(--pad)}.brand img{width:2.25rem;height:2.25rem}.brand-name{font-size:.68rem}.menu-toggle__text{display:none}
   .menu-inner{padding-top:6rem}.menu-nav a{grid-template-columns:1.75rem 1fr auto}.menu-footer{display:grid;font-size:.69rem}
-  .section-head{align-items:flex-start;flex-direction:column;gap:1.25rem}.section-head .text-link{align-self:flex-start}
+  .section-head{align-items:flex-start;flex-direction:column;gap:1.25rem}.section-head .text-link{align-self:flex-start}.portal p{grid-column:2;width:100%;max-width:none}
   .home-hero__foot{gap:1rem}.page-hero::after{width:65vw;height:65vw;right:-24vw;top:15%}
   .editorial-media{min-height:0}.contact-row{grid-template-columns:1fr}.contact-row>span:last-child{justify-self:start}
   .whatsapp-widget{right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom))}.whatsapp-toggle{width:3.1rem;height:3.1rem}

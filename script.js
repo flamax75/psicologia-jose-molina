@@ -7,6 +7,11 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lastFocus = null;
 
+  const header = document.querySelector('.site-header');
+  const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 16);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
   const getFocusable = (container) => container
     ? [...container.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
     : [];
@@ -350,7 +355,7 @@
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker
-      .register('./service-worker.js?v=6', { updateViaCache: 'none' })
+      .register('./service-worker.js?v=7', { updateViaCache: 'none' })
       .catch(() => {}));
   }
 })();

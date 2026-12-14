@@ -1,9 +1,9 @@
-const CACHE = 'jose-molina-v6';
+const CACHE = 'jose-molina-v7';
 const CACHE_PREFIX = 'jose-molina-';
 const ASSETS = [
   '/', '/index.html', '/sobre-mi.html', '/especialidades.html',
   '/enfoque.html', '/trayectoria.html', '/contacto.html',
-  '/styles.css?v=6', '/script.js?v=6', '/manifest.webmanifest',
+  '/styles.css?v=7', '/script.js?v=7', '/manifest.webmanifest',
   '/assets/brand/logo-symbol-color-160.webp',
   '/assets/icons/favicon.svg', '/assets/icons/favicon-64.png', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png',
   '/assets/images/jose-molina-perfil.webp', '/assets/images/jose-molina-exterior.webp', '/assets/images/consulta-hero.webp',
